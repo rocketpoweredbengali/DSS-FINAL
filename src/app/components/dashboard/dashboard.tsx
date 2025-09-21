@@ -7,6 +7,8 @@ import { AssetTypeChart } from './asset-type-chart';
 import { AssetStatusChart } from './asset-status-chart';
 import { NdviNdwiChart } from './ndvi-ndwi-chart';
 import { ConfidenceOverTimeChart } from './confidence-over-time-chart';
+import { FundingSourceChart } from './funding-source-chart';
+import { DistrictDistributionChart } from './district-distribution-chart';
 
 export type FiltersState = {
   state: string;
@@ -58,6 +60,10 @@ export function Dashboard({ assets }: { assets: Asset[] }) {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <NdviNdwiChart assets={filteredAssets} />
         <ConfidenceOverTimeChart assets={filteredAssets} />
+      </div>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <FundingSourceChart assets={filteredAssets} />
+        <DistrictDistributionChart assets={filteredAssets} />
       </div>
     </div>
   );
