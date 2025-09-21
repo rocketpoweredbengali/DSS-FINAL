@@ -9,7 +9,7 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
-import { Pie, PieChart, ResponsiveContainer } from 'recharts';
+import { Pie, PieChart, ResponsiveContainer, Cell } from 'recharts';
 import type { ChartConfig } from '@/components/ui/chart';
 
 interface AssetStatusChartProps {
@@ -50,15 +50,9 @@ export function AssetStatusChart({ assets }: AssetStatusChartProps) {
           <ResponsiveContainer>
             <PieChart>
               <ChartTooltip content={<ChartTooltipContent nameKey="value" />} />
-              <Pie data={data} dataKey="value" nameKey="name" innerRadius={80} outerRadius={120} >
-                {data.map((entry, index) => (
-                  <g key={`cell-${index}`}>
-                     <path
-                      d={entry.path}
-                      fill={chartConfig[entry.name]?.color}
-                      stroke={chartConfig[entry.name]?.color}
-                    />
-                  </g>
+              <Pie data={data} dataKey="value" nameKey="name" innerRadius={80} outerRadius={120}>
+                {data.map((entry) => (
+                  <Cell key={`cell-${entry.name}`} fill={chartConfig[entry.name]?.color} />
                 ))}
               </Pie>
               <ChartLegend
