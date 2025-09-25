@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['"Playfair Display"', 'serif'],
-        headline: ['"Playfair Display"', 'serif'],
+        headline: ['"Fjalla One"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
