@@ -47,8 +47,8 @@ export function NdviNdwiChart({ assets }: NdviNdwiChartProps) {
               }}
             />
             <Legend />
-            <Bar dataKey="avgNdvi" name="Avg. NDVI" fill="hsl(var(--primary))" />
-            <Bar dataKey="avgNdwi" name="Avg. NDWI" fill="hsl(var(--accent))" />
+            <Bar dataKey="avgNdvi" name="Avg. NDVI" fill="hsl(var(--chart-1))" />
+            <Bar dataKey="avgNdwi" name="Avg. NDWI" fill="hsl(var(--chart-2))" />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

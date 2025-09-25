@@ -53,8 +53,8 @@ export function FundingSourceChart({ assets }: FundingSourceChartProps) {
             <PieChart>
               <ChartTooltip content={<ChartTooltipContent nameKey="value" />} />
               <Pie data={data} dataKey="value" nameKey="name" innerRadius={80} outerRadius={120}>
-                {data.map((entry) => (
-                  <Cell key={`cell-${entry.name}`} fill={chartConfig[entry.name]?.color} />
+                {data.map((entry, index) => (
+                  <Cell key={`cell-${entry.name}`} fill={`hsl(var(--chart-${(index % 5) + 1}))`} />
                 ))}
               </Pie>
               <ChartLegend
